@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA | Interactive Luxury Watch Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="top-bar">FREE EXPRESS SHIPPING ON ORDERS OVER $150 • 2-YEAR INTERNATIONAL WARRANTY</div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">AURELIA<span class="brand-dot"></span></a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search watches (e.g. Gold, Diver, Onyx)..." oninput="renderProducts()" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="openDrawer('wishlistDrawer')">
+          ❤️ Wishlist <span class="badge-count" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" onclick="openDrawer('ordersDrawer')">
+          📦 Orders <span class="badge-count" id="ordersCount">0</span>
+        </button>
+        <button class="icon-btn cart-btn" onclick="openDrawer('cartDrawer')">
+          🛒 Cart <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="hero-badge">2026 SIGNATURE COLLECTION</span>
+        <h1>Timeless Precision Crafted for Every Moment.</h1>
+        <p>Explore Swiss-inspired minimalist watches built with scratch-resistant sapphire glass and 316L stainless steel.</p>
+        <a href="#catalog" class="btn-gold">Explore Collection</a>
+      </div>
+      <div class="hero-visual">
+        <div class="watch-dial">
+          <span class="dial-brand">AURELIA</span>
+          <span class="dial-time" id="liveClock">10:10</span>
+          <span class="dial-sub">AUTOMATIC</span>
+        </div>
+        <div class="hero-card-title">Aurelia Chrono Gold Edition</div>
+        <div class="hero-card-sub">Sapphire Crystal • 100M Water Resistant</div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filter Tabs -->
+    <div id="catalog" class="sec-head">
+      <h2>Featured Timepieces</h2>
+      <div class="controls-bar">
+        <div class="tabs" id="filterTabs">
+          <button class="tab active" onclick="setFilter('All', this)">All Watches</button>
+          <button class="tab" onclick="setFilter('Chronograph', this)">Chronograph</button>
+          <button class="tab" onclick="setFilter('Minimalist', this)">Minimalist</button>
+          <button class="tab" onclick="setFilter('Diver', this)">Diver Pro</button>
+        </div>
+        <select id="sortSelect" class="sort-select" onchange="renderProducts()">
+          <option value="default">Sort: Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Dynamic Products Grid -->
+    <section class="products-grid" id="productsGrid"></section>
+  </div>
+
+  <footer>
+    <div class="container">© 2026 AURELIA Luxury Watches. Modular Front-End Project by Bilal.</div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="overlay" id="cartDrawer" onclick="closeOnBackdrop(event, 'cartDrawer')">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Your Shopping Cart</h3>
+        <button class="close-btn" onclick="closeDrawer('cartDrawer')">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-foot">
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code (try: VIP20)" />
+          <button class="qty-btn promo-apply" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="total-row">
+          <span>Total Amount:</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn-gold full-btn" onclick="openCheckoutModal()">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="overlay" id="wishlistDrawer" onclick="closeOnBackdrop(event, 'wishlistDrawer')">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Saved Wishlist</h3>
+        <button class="close-btn" onclick="closeDrawer('wishlistDrawer')">✕</button>
+      </div>
+      <div class="drawer-body" id="wishlistContainer"></div>
+    </div>
+  </div>
+
+  <!-- Orders History & Cancel Drawer -->
+  <div class="overlay" id="ordersDrawer" onclick="closeOnBackdrop(event, 'ordersDrawer')">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>My Orders & Tracking</h3>
+        <button class="close-btn" onclick="closeDrawer('ordersDrawer')">✕</button>
+      </div>
+      <div class="drawer-body" id="ordersContainer"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="productModal" onclick="closeOnBackdrop(event, 'productModal')">
+    <div class="modal-card" id="productModalContent"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="closeOnBackdrop(event, 'checkoutModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <button class="close-btn" onclick="closeDrawer('checkoutModal')">✕</button>
+      </div>
+      <form onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" required placeholder="e.g. Bilal Al-Azazi" />
+        </div>
+        <div class="form-group">
+          <label>Shipping Address & City</label>
+          <input type="text" id="custAddress" required placeholder="Street, City, Country" />
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="custPayment">
+            <option value="Credit / Debit Card">Credit / Debit Card</option>
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+            <option value="Apple Pay / PayPal">Apple Pay / PayPal</option>
+          </select>
+        </div>
+        <div class="checkout-summary">
+          <span>Order Total:</span>
+          <span id="checkoutTotal">$0.00</span>
+        </div>
+        <button type="submit" class="btn-gold full-btn">Confirm & Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
