@@ -2,7 +2,7 @@
 
 A modern, fully responsive, and interactive luxury watch e-commerce web application built with **modular HTML5, CSS3, and Vanilla JavaScript**. Designed with a clean architecture, zero external dependencies, and persistent state management using `LocalStorage`.
 
-🔗 **Live Demo:** https://github.
+🔗 **Live Demo:** https://bilalalzaze-dev.github.io/aurelia-watch-store/
 
 ---
 
